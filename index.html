@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nagaravaani AI | Smart Civic Intelligence</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a href="#home" class="brand">
+    <span class="brand-icon">N</span>
+    <span>
+      <strong>Nagaravaani AI</strong>
+      <small>SMART CIVIC INTELLIGENCE</small>
+    </span>
+  </a>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#report">Report Issue</a>
+    <a href="#track">Track Complaint</a>
+    <a href="#analyticsDashboard">Analytics</a>
+  </nav>
+
+  <a href="#report" class="nav-action">Get Started <span>↗</span></a>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">
+        <span class="live-dot"></span>
+        SMARTER CITIES START WITH YOU
+      </div>
+
+      <h1>Your City.<br>
+        <span>Your Voice.</span><br>
+        Our Responsibility.
+      </h1>
+
+      <p>
+        Empowering citizens to report civic issues, track resolutions
+        and build a better tomorrow through intelligent technology.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#report" class="primary-btn">Report an Issue <span>→</span></a>
+        <a href="#track" class="secondary-btn">Track Complaint</a>
+      </div>
+
+      <div class="hero-note">
+        <span>✦</span> A smarter way to connect citizens and city services.
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="visual-glow"></div>
+      <div class="city-card">
+        <div class="city-card-top">
+          <span class="city-icon">⌖</span>
+          <span>CONNECTED CITY</span>
+          <span class="online-status">● LIVE</span>
+        </div>
+
+        <div class="city-art">
+          <div class="sun"></div>
+          <div class="building building-one"></div>
+          <div class="building building-two"></div>
+          <div class="building building-three"></div>
+          <div class="building building-four"></div>
+          <div class="building building-five"></div>
+          <div class="road"></div>
+          <div class="road-line"></div>
+          <div class="map-pin pin-one">●</div>
+          <div class="map-pin pin-two">●</div>
+          <div class="map-pin pin-three">●</div>
+        </div>
+
+        <div class="city-card-bottom">
+          <div>
+            <strong>One platform.</strong>
+            <small>Every civic voice matters.</small>
+          </div>
+          <span class="city-arrow">↗</span>
+        </div>
+      </div>
+
+      <div class="floating-tag tag-top">
+        <span>✦</span> AI Powered
+      </div>
+      <div class="floating-tag tag-bottom">
+        <span>⌖</span> Citizen First
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO STRIP -->
+  <div class="intro-strip">
+    <div>
+      <span class="intro-number">01</span>
+      <strong>Report</strong>
+      <small>Share civic concerns</small>
+    </div>
+    <div>
+      <span class="intro-number">02</span>
+      <strong>Track</strong>
+      <small>Follow your complaint</small>
+    </div>
+    <div>
+      <span class="intro-number">03</span>
+      <strong>Improve</strong>
+      <small>Build a better city</small>
+    </div>
+  </div>
+
+  <!-- COMPLAINT SECTION -->
+  <section id="report" class="content-section report-section">
+
+    <div class="section-heading">
+      <div>
+        <span class="section-label">CITIZEN SERVICES / 01</span>
+        <h2>Report a Civic Issue</h2>
+        <p>Help us understand the problem. Your voice can make a difference.</p>
+      </div>
+      <div class="heading-symbol">✎</div>
+    </div>
+
+    <form id="complaintForm">
+
+      <div class="form-layout">
+
+        <div class="form-main">
+
+          <div class="form-field">
+            <label for="language">Preferred Language</label>
+            <select id="language">
+              <option value="English">English</option>
+              <option value="Telugu">తెలుగు</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="category">Issue Category</label>
+            <select id="category">
+              <option value="">Select an issue</option>
+              <option>Garbage</option>
+              <option>Road Damage</option>
+              <option>Drainage</option>
+              <option>Streetlight</option>
+              <option>Water Leakage</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-field full-field">
+            <label for="description">Describe Your Problem</label>
+            <textarea id="description"
+              placeholder="Describe the civic issue and where you noticed it..."
+              required></textarea>
+          </div>
+
+          <div class="voice-panel full-field">
+            <div class="voice-heading">
+              <span class="voice-icon">🎙</span>
+              <div>
+                <strong>Voice Assistance</strong>
+                <small>Speak your complaint or listen to the guide.</small>
+              </div>
+            </div>
+
+            <div class="voice-actions">
+              <button type="button" id="voiceButton">🎙 Speak Complaint</button>
+              <button type="button" id="guideButton">🔊 Listen to Guide</button>
+              <button type="button" id="pauseGuideButton">Ⅱ Pause</button>
+              <button type="button" id="resumeGuideButton">▶ Resume</button>
+              <button type="button" id="stopGuideButton">■ Stop</button>
+            </div>
+            <p id="voiceStatus">Click the microphone and speak your complaint.</p>
+          </div>
+
+          <div class="form-field full-field">
+            <label for="photo">Upload Problem Photo</label>
+            <div class="upload-box">
+              <span class="upload-icon">↥</span>
+              <div>
+                <strong>Choose a photo of the issue</strong>
+                <small>Image files supported</small>
+              </div>
+              <input type="file" id="photo" accept="image/*">
+            </div>
+          </div>
+
+        </div>
+
+        <aside class="location-panel">
+          <div class="location-heading">
+            <span class="location-symbol">⌖</span>
+            <div>
+              <h3>Issue Location</h3>
+              <p>Pinpoint where the problem exists.</p>
+            </div>
+          </div>
+
+          <button type="button" id="locationButton" class="location-button">
+            ⌖ Capture My Location
+          </button>
+
+          <p id="locationStatus" class="location-status">
+            Location not captured yet
+          </p>
+
+          <input type="hidden" id="latitude" name="latitude">
+          <input type="hidden" id="longitude" name="longitude">
+
+          <div class="map-label">
+            <span>LOCATION MAP</span>
+            <span>GPS ENABLED</span>
+          </div>
+
+          <div id="complaintMap"></div>
+
+          <div class="location-tip">
+            <span>ⓘ</span>
+            Allow location access in your browser to capture your coordinates.
+          </div>
+        </aside>
+
+      </div>
+
+      <div class="submit-area">
+        <div>
+          <strong>Ready to submit?</strong>
+          <small>Please review your complaint details before submitting.</small>
+        </div>
+        <button type="submit" class="submit-button">
+          Submit Complaint <span>→</span>
+        </button>
+      </div>
+
+    </form>
+  </section>
+
+  <!-- TRACKING -->
+  <section id="track" class="content-section tracking-section">
+    <div class="tracking-copy">
+      <span class="section-label">CITIZEN SERVICES / 02</span>
+      <h2>Track Your Complaint</h2>
+      <p>
+        Already reported an issue? Enter your complaint ID to check
+        its current progress.
+      </p>
+      <div class="tracking-decoration">↗</div>
+    </div>
+
+    <div class="tracking-box">
+      <label for="trackComplaintId">Your Complaint Reference ID</label>
+      <input type="text" id="trackComplaintId"
+        placeholder="Enter your complaint ID">
+      <button type="button" id="trackButton">
+        Track Status <span>→</span>
+      </button>
+      <div id="trackResult"></div>
+    </div>
+  </section>
+
+  <!-- ANALYTICS -->
+  <section id="analyticsDashboard" class="content-section analytics-section">
+
+    <div class="section-heading">
+      <div>
+        <span class="section-label">INTELLIGENCE CENTRE / 03</span>
+        <h2>Civic Analytics Dashboard</h2>
+        <p>Insights into civic complaints and municipal service performance.</p>
+      </div>
+      <div class="dashboard-live"><span></span> LIVE DATA</div>
+    </div>
+
+    <div class="stats-grid">
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span>Total Complaints</span>
+          <span class="stat-icon blue-icon">▤</span>
+        </div>
+        <p id="dashTotal" class="stat-number">Loading...</p>
+        <small>Registered civic complaints</small>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span>High Priority</span>
+          <span class="stat-icon orange-icon">⚑</span>
+        </div>
+        <p id="dashPriority" class="stat-number">Loading...</p>
+        <small>Complaints requiring attention</small>
+      </div>
+
+    </div>
+
+    <!-- Compatibility IDs for existing JavaScript -->
+    <div class="legacy-sync" aria-hidden="true">
+      <span id="totalComplaints">Loading...</span>
+      <span id="highPriority">Loading...</span>
+      <div id="departmentAnalytics">Loading...</div>
+      <div id="categoryAnalytics">Loading...</div>
+    </div>
+
+    <div class="charts-grid">
+
+      <div class="chart-card">
+        <div class="chart-heading">
+          <div>
+            <span>PERFORMANCE</span>
+            <h3>Department Overview</h3>
+          </div>
+          <span class="chart-symbol">▥</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="departmentChart"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-heading">
+          <div>
+            <span>DISTRIBUTION</span>
+            <h3>Complaint Categories</h3>
+          </div>
+          <span class="chart-symbol">◉</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="categoryChart"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="analytics-lists">
+      <div class="list-card">
+        <h3>🏢 Department Wise Complaints</h3>
+        <div id="dashDepartments">Loading...</div>
+      </div>
+
+      <div class="list-card">
+        <h3>📋 Category Wise Complaints</h3>
+        <div id="dashCategories">Loading...</div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <span class="brand-icon">N</span>
+      <div>
+        <strong>Nagaravaani AI</strong>
+        <small>SMART CIVIC INTELLIGENCE</small>
+      </div>
+    </div>
+    <p>Building smarter cities through citizen participation and technology.</p>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 Nagaravaani AI. All rights reserved.</span>
+    <span>YOUR CITY. YOUR VOICE. OUR RESPONSIBILITY.</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
